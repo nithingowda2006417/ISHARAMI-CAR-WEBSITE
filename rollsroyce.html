@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW X5 Details</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: #f5f5f5;
+    }
+
+    .car-details {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .car-details h1 {
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    /* Slider container */
+    .slider {
+        position: relative;
+        width: 100%;
+        max-height: 500px;
+        overflow: hidden;
+        border-radius: 15px;
+        margin-bottom: 15px;
+    }
+
+    .slides {
+        display: flex;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .slides img {
+        width: 100%;
+        flex-shrink: 0;
+        object-fit: cover;
+    }
+
+    /* Navigation buttons */
+    .prev, .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0,0,0,0.5);
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 50%;
+        font-size: 18px;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    .car-info p {
+        font-size: 18px;
+        margin: 5px 0;
+    }
+
+    .car-info strong {
+        color: #007bff;
+    }
+</style>
+</head>
+<body>
+
+<div class="car-details">
+    <h1>Rolls Royce Phantom</h1>
+
+    <!-- Slider -->
+    <div class="slider">
+        <div class="slides">
+           <img src=https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?cs=srgb&dl=pexels-lynxexotics-3764984.jpg&fm=jpg"" alt="AUDI A6">
+            <img src="https://www.topgear.com/sites/default/files/images/news-article/2018/04/f7f8ac6f3820d42e72cb92c0740eaf7a/rolls-royce-phantom-drophead-coupe-by-vilner-2.jpg" alt="AUDI A6 view 2">
+            <img src="https://sportscardigest.com/wp-content/uploads/2022/05/PhantomSeriesII_Platino_2-scaled-1.jpg" alt="AUDI A6 view 3">
+            <img src="https://i.ytimg.com/vi/RUXLEkVuNjI/mqdefault.jpg" alt="AUDI A6 view 4">
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+
+    <div class="car-info">
+        <p><strong>Overview:</strong> The Rolls-Royce Phantom is the pinnacle of ultra-luxury sedans, known for its timeless design, opulent interior, and effortless V12 performance, offering a serene, bespoke driving experience with advanced features like adaptive suspension and a unique starlight headliner</p>
+       
+    </div>
+</div>
+
+<script>
+    const slides = document.querySelector('.slides');
+    const images = document.querySelectorAll('.slides img');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+        if(index < 0) index = images.length - 1;
+        if(index >= images.length) index = 0;
+        slides.style.transform = `translateX(-${index * 100}%)`;
+        currentIndex = index;
+    }
+
+    prevBtn.addEventListener('click', () => {
+        showSlide(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+        showSlide(currentIndex + 1);
+    });
+
+    // Optional: auto slide every 5 seconds
+    setInterval(() => {
+        showSlide(currentIndex + 1);
+    }, 5000);
+</script>
+
+</body>
+</html>

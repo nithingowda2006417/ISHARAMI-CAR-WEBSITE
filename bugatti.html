@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW X5 Details</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: #f5f5f5;
+    }
+
+    .car-details {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .car-details h1 {
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    /* Slider container */
+    .slider {
+        position: relative;
+        width: 100%;
+        max-height: 500px;
+        overflow: hidden;
+        border-radius: 15px;
+        margin-bottom: 15px;
+    }
+
+    .slides {
+        display: flex;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .slides img {
+        width: 100%;
+        flex-shrink: 0;
+        object-fit: cover;
+    }
+
+    /* Navigation buttons */
+    .prev, .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0,0,0,0.5);
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 50%;
+        font-size: 18px;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    .car-info p {
+        font-size: 18px;
+        margin: 5px 0;
+    }
+
+    .car-info strong {
+        color: #007bff;
+    }
+</style>
+</head>
+<body>
+
+<div class="car-details">
+    <h1>Bugatti Chiron</h1>
+
+    <!-- Slider -->
+    <div class="slider">
+        <div class="slides">
+           <img src="https://media.zigcdn.com/media/content/2019/Sep/2021-bugatti-chiron-super-sport-300-zw1.jpg" alt="AUDI A6">
+            <img src="https://supercarblondie.com/wp-content/uploads/Bugatti-Chiron-Super-Sport-with-tangerine-orange-interior-stands-out-from-all-the-rest.webp" alt="AUDI A6 view 2">
+            <img src="https://www.gtplanet.net/wp-content/uploads/2019/09/2021-bugatti-chiron-super-sport-300-003-800x450.jpg" alt="AUDI A6 view 3">
+            <img src="https://moneyinc.com/wp-content/uploads/2020/07/Bugatti-Chiron-Super-Sport-300-3-750x500.jpg" alt="AUDI A6 view 4">
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+
+    <div class="car-info">
+        <p><strong>Overview:</strong> The Bugatti Chiron is a masterpiece of engineering and design, representing the pinnacle of automotive performance and luxury. With its quad-turbocharged W16 engine producing 1,479 horsepower, it delivers breathtaking speed and acceleration. The Chiron's aerodynamic design, advanced materials, and cutting-edge technology make it a true icon in the world of hypercars.</p>
+       
+    </div>
+</div>
+
+<script>
+    const slides = document.querySelector('.slides');
+    const images = document.querySelectorAll('.slides img');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+        if(index < 0) index = images.length - 1;
+        if(index >= images.length) index = 0;
+        slides.style.transform = `translateX(-${index * 100}%)`;
+        currentIndex = index;
+    }
+
+    prevBtn.addEventListener('click', () => {
+        showSlide(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+        showSlide(currentIndex + 1);
+    });
+
+    // Optional: auto slide every 5 seconds
+    setInterval(() => {
+        showSlide(currentIndex + 1);
+    }, 5000);
+</script>
+
+</body>
+</html>

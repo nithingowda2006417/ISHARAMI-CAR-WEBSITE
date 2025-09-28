@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Search Bars and Spaced Image</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        background-color: white;
+        overflow-x: hidden;
+    }
+
+    /* Top Navigation Area */
+    .top-nav-area {
+        position: absolute; 
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 85px; 
+        z-index: 50;
+        background-color: white; 
+    }
+    .top-nav-area h1 {
+        position: absolute;
+        top: 20px; 
+        left: 20px;
+        color: #333;
+        font-size: 3em;
+        margin: 0; 
+    }
+    .top-nav-area hr {
+        position: absolute;
+        bottom: 0; 
+        border: none;
+        border-top: 2px solid lightblue;
+        width: 96%; 
+        margin: 0 2%; 
+    }
+
+    /* Top Search Bar */
+    #search-form {
+        position: absolute; 
+        top: 20px; 
+        right: 20px; 
+        z-index: 100; 
+        display: flex; 
+        align-items: center;
+    }
+    .input-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    #search-input {
+        width: 350px; 
+        height: 45px; 
+        font-size: 16px; 
+        padding: 0 15px 0 40px; 
+        border-radius: 25px; 
+        border: 2px solid #ccc; 
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    #search-input:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+    }
+    .search-icon {
+        position: absolute;
+        left: 15px;
+        color: #888;
+        font-size: 16px;
+    }
+    #search-form button {
+        position: absolute;
+        left: -9999px;
+    }
+
+    /* Main Content Area */
+    .main-content {
+        padding-top: 85px;
+        min-height: calc(100vh - 85px);
+        display: flex; 
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 20px; /* reduced spacing */
+    }
+
+    /* Image Styling */
+    .centered-image {
+        height: 100%;
+        width: 100%;
+        max-width: 1200px;
+        max-height: 1000px;
+        margin: 10px 0;
+        border-radius: 30px; 
+        object-fit: contain;
+    }
+
+    /* Bottom Search Bar */
+    .bottom-search-form {
+        width: 70%;
+        max-width: 800px;
+        display: flex;
+        margin-top: 10px; /* tighter spacing */
+    }
+    .bottom-search-form .input-container {
+        flex-grow: 1;
+    }
+    .bottom-search-form input {
+        width: 100%;
+        height: 60px;
+        font-size: 20px;
+        padding: 0 20px 0 60px;
+        border-radius: 30px;
+        border: 3px solid lightblue;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    .bottom-search-form .search-icon {
+        left: 20px;
+        font-size: 24px;
+        color: #007bff;
+    }
+    .bottom-search-form button {
+        display: none;
+    }
+
+    /* Recommended Cars Section */
+    .recommended-cars {
+        width: 100%;
+        margin-top: 10px; /* reduced spacing */
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .car-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 250px);
+        gap: 30px; 
+        justify-content: center;
+    }
+    .recommended-cars h2 {
+        width: 100%;
+        max-width: 1200px;
+        text-align: left;
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 10px;
+        padding-left: 20px;
+    }
+
+    /* Car Card */
+    .car-card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        padding: 15px;
+        transition: transform 0.2s;
+        text-decoration: none; /* remove underline */
+        color: inherit;        /* keep text color */
+        display: block;        /* make the whole card clickable */
+    }
+    .car-card:hover {
+        transform: translateY(-5px);
+    }
+    .car-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+    .car-card h3 {
+        margin: 15px 0 5px;
+        font-size: 20px;
+        color: #007bff;
+    }
+    .car-card p {
+        font-size: 18px;
+        color: #333;
+        font-weight: bold;
+    }
+    .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px; /* equal spacing between logos */
+    max-width: 1100px;
+    width: 90%;
+    margin: 0 auto 25px auto;
+}
+
+.logo-item {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    border: 2px solid #ddd; /* border around each logo */
+    border-radius: 8px; /* slightly rounded corners */
+    padding: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: block;
+    margin: 0 auto; /* center in grid cell */
+    background: #fff; /* optional for contrast */
+}
+
+.logo-item:hover {
+    transform: translateY(-10px); /* float effect */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2); /* subtle shadow on hover */
+}
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    width: 90%;
+    margin: 50px auto 25px auto; /* increased top margin for spacing */
+}
+
+</style>
+</head>
+<body>
+
+<div class="top-nav-area">
+    <h1>ISHARAMI CARS</h1>
+    <form action="/search" method="get" id="search-form">
+        <div class="input-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" name="query" placeholder="Quick search...">
+            <button type="submit">Search</button>
+        </div>
+    </form>
+    <hr>
+</div>
+
+<div class="main-content">
+    <img src="https://images.pexels.com/photos/441179/pexels-photo-441179.jpeg" alt="Luxury Car Dashboard" class="centered-image">
+
+    <form action="/search" method="get" class="bottom-search-form">
+        <div class="input-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" name="main_query" placeholder="Start your main car search here...">
+            <button type="submit">Search</button>
+        </div>
+    </form>
+</div>
+
+<!-- Recommended Cars Section -->
+<div class="recommended-cars">
+    <h2>Recommended Cars</h2>
+    <div class="car-grid">
+        <a href="bmwx5.html" class="car-card">
+            <img src="https://images.hgmsites.net/lrg/2025-bmw-x5-sdrive40i-sports-activity-vehicle-angular-front-exterior-view_100927280_l.webp" alt="BMW X5">
+            <h3>BMW X5</h3>
+        </a>
+        <a href="audia6.html" class="car-card">
+            <img src="https://images.overdrive.in/wp-content/uploads/2016/08/Audi-A6-Matrix-35-TFSI-3.jpg" alt="Audi A6">
+            <h3>Audi A6</h3>
+        </a>
+        <a href="mercedescclass.html" class="car-card">
+            <img src="https://cdn-fastly.autoguide.com/media/2023/06/07/12309043/2017-mercedes-benz-c300-coupe-review.jpg?size=720x845&nocrop=1" alt="Mercedes C-Class">
+            <h3>Mercedes C-Class</h3>
+        </a>
+        <a href="teslamodel3.html" class="car-card">
+            <img src="https://cdn-xy.drivek.com/eyJidWNrZXQiOiJkYXRhay1jZG4teHkiLCJrZXkiOiJjb25maWd1cmF0b3ItaW1ncy9jYXJzL2ZyL29yaWdpbmFsL1RFU0xBL01PREVMLTMvNDI5NjBfQkVSTElORS00LVBPUlRFUy90ZXNsYS1tb2RlbC0zLWZyb250LXZpZXcuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDI0LCJoZWlnaHQiOm51bGwsImZpdCI6ImNvdmVyIn19fQ==" alt="Tesla Model 3">
+            <h3>Tesla Model 3</h3>
+        </a>
+    </div>
+</div>
+
+<!-- Recommended Luxury Cars Section -->
+<div class="recommended-cars">
+    <h2>Luxury Cars</h2>
+    <div class="car-grid">
+        <a href="rollsroyce.html" class="car-card">
+            <img src="https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?cs=srgb&dl=pexels-lynxexotics-3764984.jpg&fm=jpg" alt="Rolls Royce Phantom">
+            <h3>Rolls Royce Phantom</h3>
+        </a>
+        <a href="bugatti.html" class="car-card">
+            <img src="https://media.zigcdn.com/media/content/2019/Sep/2021-bugatti-chiron-super-sport-300-zw1.jpg" alt="Bugatti Chiron">
+            <h3>Bugatti Chiron</h3>
+        </a>
+        <a href="lexus.html" class="car-card">
+            <img src="https://images.topgear.com.ph/topgear/images/2020/07/07/2021-lexus-ls-7-1594100420.jpg" alt="Lexus LS">
+            <h3>Lexus LS</h3>
+        </a>
+        <a href="bentley.html" class="car-card">
+            <img src="https://hips.hearstapps.com/hmg-prod/images/2025-bentley-continental-gt-106-677bfe089384c.jpg?crop=0.567xw:0.477xh;0.333xw,0.455xh&resize=2048:*" alt="Bentley Continental GT">
+            <h3>Bentley Continental GT</h3>
+        </a>
+    </div>
+</div>
+<div class="logo-grid">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/2048px-BMW.svg.png" alt="BMW Logo" class="logo-item">
+    <img src="https://logos-world.net/wp-content/uploads/2021/03/Audi-Logo.png" alt="Audi Logo" class="logo-item">
+    <img src="https://static.vecteezy.com/system/resources/previews/020/502/592/non_2x/mercedes-benz-brand-logo-symbol-black-design-german-car-automobile-illustration-free-vector.jpg" alt="Mercedes Logo" class="logo-item">
+    <img src="https://static.vecteezy.com/system/resources/previews/020/336/484/non_2x/tesla-logo-tesla-icon-transparent-png-free-vector.jpg" alt="Tesla Logo" class="logo-item">
+    <img src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkwuMOG80bPYHyqVRXUDy1En-J56S9fVF2Vg&s"alt="Rolls Royce Logo" class="logo-item">
+</div>
+
+<div class="logo-grid">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWhUDoSoS0TWD27O-j_wssH7Da83CQd3K4Mg&s" alt="Lexus Logo" class="logo-item">
+    <img src="https://mycarheaven.com/wp-content/smush-webp/2023/02/Bugatti-Logo-on-a-Grill-1200x710.jpg.webp" alt="Bugatti Logo" class="logo-item">
+    <img src="https://toppng.com/uploads/preview/polished-logo-bentley-11548740178i7n57rj0zx.png" alt="Bentley Logo" class="logo-item">
+    <img src="https://static.lambocars.com/wp-content/uploads/2024/08/ritle-image.jpg" alt="lamborgini" class="logo-item">
+    <img src="https://i.pinimg.com/736x/50/df/ba/50dfba84a1249bcb5c11f98c99797607.jpg" alt="maserati Logo" class="logo-item">
+</div>
+
+<div class="logo-grid">
+    <img src="https://www.clipartmax.com/png/middle/119-1191967_ferrari-car-logo-logo-ferrari-png.png" alt="ferarri Logo" class="logo-item">
+    <img src="https://1000logos.net/wp-content/uploads/2018/02/Porsche-Logo.png" alt=" porsche Logo" class="logo-item">
+    <img src="https://pngimg.com/d/land_rover_PNG79.png" alt=" range rover Logo" class="logo-item">
+    <img src="https://1000logos.net/wp-content/uploads/2019/12/Jaguar-Logo-2012.png" alt="jaguar  Logo" class="logo-item">
+    <img src="https://w0.peakpx.com/wallpaper/602/96/HD-wallpaper-toyota-supra-carbon-badge-emblem-logo-supra-toyota-thumbnail.jpg" alt=" supra Logo" class="logo-item">
+</div>
+
+</div>
+
+</body>
+</html>
